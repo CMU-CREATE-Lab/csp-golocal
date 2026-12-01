@@ -1,19 +1,49 @@
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag "about", "data-turbo-track": "reload" %>
-<% end %>
+<%# Our Partners (demo: pages/partners.tsx) %>
+<% content_for :title, "Our Partners" %>
 
-<% content_for :body do %>
-
-    <div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-8 col-md-offset-2">
-      <h1>Our Partners</h1>
-
-      <p>We partnered with the <a target="_blank" href="https://beamcollaborative.org/">BEAM Collaborative</a> and the <a target="_blank" href="https://phdcincubator.org/en/home/">Pittsburgh Hispanic Development Corporation</a> to ensure that we are giving opportunities to startup food businesses. Each of these organizations provides coaching and other direct support to entrepreneurs at the start of their journeys and we are proud to feature them on GoLocal.</p>
-
-      <p>At Carnegie Mellon, we are proud to count <a target="_blank" href="https://athletics.cmu.edu/landing/index">Athletics</a>, <a target="_blank" href="https://www.cmu.edu/dining/">Dining Services</a>, and <a target="_blank" href="https://www.cmu.edu/finance/procurementservices/">Procurement Services</a> as our partners, alongside hundreds of departmental buyers and student organizations. We are also proud to work with the <a target="_blank" href="https://www.cmucreatelab.org/">CREATE Lab</a>, which has designed and maintained the GoLocal website for us since the beginning.</p>
-
+<div class="container-xl landing-about py-5">
+  <div class="mb-5">
+    <h1 class="mb-4">Our Partners</h1>
+    <div class="landing-about-lead" style="max-width: 56rem;">
+      <p>We partnered with the <a target="_blank" rel="noopener" href="https://beamcollaborative.org/">BEAM Collaborative</a> and the <a target="_blank" rel="noopener" href="https://phdcincubator.org/en/home/">Pittsburgh Hispanic Development Corporation</a> to ensure that we are giving opportunities to startup food businesses. Each of these organizations provides coaching and other direct support to entrepreneurs at the start of their journeys and we are proud to feature them on GoLocal.</p>
+      <p>At Carnegie Mellon, we are proud to count <a target="_blank" rel="noopener" href="https://athletics.cmu.edu/landing/index">Athletics</a>, <a target="_blank" rel="noopener" href="https://www.cmu.edu/dining/">Dining Services</a>, and <a target="_blank" rel="noopener" href="https://www.cmu.edu/finance/procurementservices/">Procurement Services</a> as our partners, alongside hundreds of departmental buyers and student organizations. We are also proud to work with the <a target="_blank" rel="noopener" href="https://www.cmucreatelab.org/">CREATE Lab</a>, which has designed and maintained the GoLocal website for us since the beginning.</p>
       <p>Working together we can make a difference for small local food businesses, whether they are just starting up or a vital part of our city's fabric.</p>
     </div>
+  </div>
 
-<% end %>
+  <section class="mb-5">
+    <h2 class="landing-about-section-title">Community Partners</h2>
+    <div class="row g-4">
+      <% landing_community_partners.each do |partner| %>
+        <div class="col-md-6">
+          <div class="landing-org-card">
+            <div class="landing-org-logo mb-2"><%= image_tag partner[:logo], alt: partner[:name] %></div>
+            <h3 class="h5 fw-bold mb-0"><%= partner[:name] %></h3>
+            <p class="flex-grow-1 mb-2"><%= partner[:description] %></p>
+            <a href="<%= partner[:url] %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit d-inline-flex align-items-center gap-2 align-self-start">
+              Visit Website <%= landing_svg_icon(:external_link, size: 16) %>
+            </a>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
 
-<%= render 'about/about_layout' %>
+  <section class="mb-5">
+    <h2 class="landing-about-section-title">Made &amp; Hosted By</h2>
+    <div class="row g-4">
+      <% landing_made_by_orgs.each do |org| %>
+        <div class="col-md-6"><%= render "landing/org_card", org: org %></div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="landing-cta-box p-4 p-md-5 text-center">
+    <div class="mx-auto" style="max-width: 48rem;">
+      <div class="mb-3"><%= landing_svg_icon(:heart, size: 48) %></div>
+      <h2 class="mb-3">Become a Partner</h2>
+      <p class="mb-4">Interested in partnering with GoLocal? We're always looking to collaborate with organizations that share our mission of supporting local businesses and strengthening communities.</p>
+      <a href="mailto:centerforsharedprosperity@gmail.com" class="btn">Get in Touch</a>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,9 @@
+<%# Logo card linking to an organization (demo: mission.tsx / partners.tsx). locals: org, centered %>
+<a href="<%= org[:url] %>" target="_blank" rel="noopener noreferrer" class="landing-org-card<%= ' landing-org-card-center' if local_assigns[:centered] %>">
+  <div class="landing-org-logo"><%= image_tag org[:logo], alt: org[:name] %></div>
+  <div>
+    <% if org[:role] %><p class="landing-org-role"><%= org[:role] %></p><% end %>
+    <p class="landing-org-name"><%= org[:name] %></p>
+  </div>
+  <span class="landing-org-ext"><%= landing_svg_icon(:external_link, size: 16) %></span>
+</a>

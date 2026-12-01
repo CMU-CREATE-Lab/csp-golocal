@@ -1,17 +1,24 @@
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag "about", "data-turbo-track": "reload" %>
-<% end %>
+<%# Join GoLocal (styled after demo: pages/submit.tsx; keeps the existing Google Form) %>
+<% content_for :title, "Join GoLocal" %>
 
-<% content_for :body do %>
+<div class="container landing-about py-5" style="max-width: 56rem;">
+  <h1 class="mb-3">Join GoLocal</h1>
+  <p class="landing-about-lead mb-5">Know a spot we're missing? Help grow our directory of local food businesses.</p>
 
-    <div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-8 col-md-offset-2">
-      <h1>Join GoLocal</h1>
-
-      <p>If you own a food business and would like to be listed on GoLocal, please complete <a href="https://docs.google.com/forms/d/1nKGj6i1qlnw0DhgphirMnbW_W_4wKonQMK3DZX4SzjU/edit">this online form</a> and we will be in touch if we have questions or to confirm your listing.</p>
-
-      <p>If you know of a local food business that you've worked with and would like to see on GoLocal, please <a href="mailto:centerforsharedprosperity@gmail.com">email us</a> and we will reach out to them.</p>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="landing-org-card">
+        <h2 class="h4 fw-bold mb-0">Own a food business?</h2>
+        <p class="flex-grow-1 mb-2">If you own a food business and would like to be listed on GoLocal, please complete our online form and we will be in touch if we have questions or to confirm your listing.</p>
+        <a href="https://docs.google.com/forms/d/1nKGj6i1qlnw0DhgphirMnbW_W_4wKonQMK3DZX4SzjU/edit" target="_blank" rel="noopener noreferrer" class="btn landing-btn-cta align-self-start">Get Listed</a>
+      </div>
     </div>
-
-<% end %>
-
-<%= render 'about/about_layout' %>
+    <div class="col-md-6">
+      <div class="landing-org-card">
+        <h2 class="h4 fw-bold mb-0">Recommend a business</h2>
+        <p class="flex-grow-1 mb-2">If you know of a local food business that you've worked with and would like to see on GoLocal, please email us and we will reach out to them.</p>
+        <a href="mailto:centerforsharedprosperity@gmail.com" class="btn landing-btn-visit align-self-start px-4 py-3">Email Us</a>
+      </div>
+    </div>
+  </div>
+</div>

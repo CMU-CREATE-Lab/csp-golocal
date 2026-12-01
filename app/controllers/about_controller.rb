@@ -1,6 +1,6 @@
 class AboutController < ApplicationController
 
-    layout "application_front"
+    layout "landing"
 
     def about_us
     end

@@ -253,3 +253,60 @@ $btn-font-weight: 600;
   border-radius: .5rem;
   &:hover { background-color: $landing-periwinkle; opacity: .8; color: $landing-ink; }
 }
+
+/* ---------- About pages (demo: pages/mission.tsx, pages/partners.tsx) ---------- */
+.landing-about {
+  h1 { font-size: calc(1.8rem + 1.5vw); font-weight: 700; margin-bottom: 2rem; }
+  @include media-breakpoint-up(xl) { h1 { font-size: 3rem; } }
+  .landing-about-lead { font-size: 1.125rem; line-height: 1.75; }
+  .landing-about-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; margin-bottom: 1.5rem; }
+  .landing-about-section-title { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; margin-bottom: 1.5rem; }
+}
+.landing-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  &::before, &::after { content: ""; flex: 1; height: 2px; background-color: $landing-ink; }
+  span { font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; }
+}
+.landing-org-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  padding: 2rem;
+  background-color: $landing-stone;
+  border: 2px solid $landing-ink;
+  border-radius: .75rem;
+  color: $landing-ink;
+  text-decoration: none;
+  transition: box-shadow .2s;
+  &:hover { box-shadow: 0 10px 15px rgba(0, 0, 0, .1); color: $landing-ink; }
+  .landing-org-logo { height: 4rem; display: flex; align-items: center; }
+  .landing-org-logo img { max-height: 4rem; max-width: 200px; width: auto; object-fit: contain; }
+  .landing-org-role { font-size: .75rem; text-transform: uppercase; letter-spacing: .025em; opacity: .6; margin-bottom: .25rem; }
+  .landing-org-name { font-weight: 600; margin: 0; }
+  .landing-org-ext { opacity: .4; transition: opacity .2s; }
+  &:hover .landing-org-ext { opacity: 1; }
+}
+.landing-org-card-center { align-items: center; text-align: center; .landing-org-logo { justify-content: center; } }
+.landing-cta-box {
+  background-color: $landing-sky;
+  border: 2px solid $landing-ink;
+  border-radius: .75rem;
+  color: #fff;
+  h2 { font-size: calc(1.4rem + 1vw); font-weight: 700; }
+  @include media-breakpoint-up(xl) { h2 { font-size: 2.25rem; } }
+  p { color: rgba(255, 255, 255, .9); font-size: 1.125rem; }
+  .btn { background-color: #fff; color: $landing-sky; padding: 1rem 2rem; border-radius: .5rem; }
+  .btn:hover { background-color: #f3f4f6; color: $landing-sky; }
+}
+.landing-accordion {
+  --bs-accordion-bg: #{$landing-stone};
+  --bs-accordion-border-color: #{$landing-ink};
+  --bs-accordion-border-width: 2px;
+  --bs-accordion-active-bg: #{$landing-lime};
+  --bs-accordion-active-color: #{$landing-ink};
+  --bs-accordion-btn-focus-box-shadow: none;
+  .accordion-button { font-weight: 600; }
+}
