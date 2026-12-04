@@ -9,24 +9,9 @@ class BusinessesController < ApplicationController
   # GET /businesses or /businesses.json
   def index
     @businesses = Business.where(:is_published => true)
+      .includes(:cuisines, logo_attachment: :blob, featured_image_attachment: :blob)
     @filter_keywords_to_display = Business.filter_keywords_to_display
-    @js_businesses = @businesses.map{
-      |x| {
-        name: x.name,
-        headline_description: (x.headline_description.blank? ? "" : x.headline_description),
-        logo: (x.logo.blank? ? "" : url_for(x.logo)),
-        link: "/businesses/#{x.id}",
-        keywords: x.generate_keywords_for_filter,
-        span_text_for_dietary_restrictions: x.generate_span_text_for_dietary_restrictions,
-        span_text_for_catering_options: x.generate_span_text_for_catering_options,
-        span_text_for_event_sizes: x.generate_span_text_for_event_sizes,
-        featured_image: (x.featured_image.blank? ? "" : url_for(x.featured_image)),
-        is_food_truck: x.is_food_truck,
-        is_on_campus: x.is_on_campus,
-        is_phdc: x.is_phdc,
-      }
-    }.to_json
-    @js_filter_keywords_to_display = @filter_keywords_to_display.to_json
+    render layout: "landing"
   end
 
   # GET /businesses/1 or /businesses/1.json

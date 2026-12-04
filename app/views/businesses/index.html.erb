@@ -1,396 +1,169 @@
-<p style="color: green"><%= notice %></p>
+<%# Business directory (landing layout styles; based on demo: pages/directory.tsx, components/filter-panel.tsx) %>
+<% content_for :title, "Directory" %>
+<% keywords = @filter_keywords_to_display.stringify_keys %>
+<% filter_groups = [
+     ["Services", %w[offers_delivery offers_catering tax_exempt]],
+     ["Dietary Options", Business.keywords_dietary_restrictions],
+     ["Catering Options", Business.keywords_catering_options],
+     ["Event Size", Business.keywords_event_sizes],
+   ] %>
 
-<div class="container px-4">
-  <br/>
-  <p>GoLocal is a directory of local businesses that can cater your next meeting or event, created by the Center for Shared Prosperity and based on suggestions from the CMU community. Scroll down to see the list of vendors.</p>
-  <p>Don't forget to contact the <a href="mailto:university-contracts@andrew.cmu.edu">University Contracts Office</a> before you bring a food truck or caterer to campus for a full-service event.</p>
-  <p>Is your favorite local place missing? Email the <a href="mailto:centerforsharedprosperity@gmail.com">Center for Shared Prosperity</a> to suggest a new vendor.</p>
-</div>
+<div class="container-xl landing-about landing-directory py-4 py-md-5">
+  <% if notice.present? %><div class="alert alert-success"><%= notice %></div><% end %>
 
-<div class="container px-4" id="filter-options">
-  <br/>
-  <h3>Filter Options</h3>
-  <div class="csp-search-keywords">
-    <% @filter_keywords_to_display.each do |keyword, display| %>
-    <a href="#"><span value="<%= keyword %>" class="badge"><%= display %></span></a>
-    <% end %>
-    <br/>
-    <a id="csp-search-clear" href="#"><span id="csp2-search-clear" class="badge">ⓧ Clear All</span></a>
+  <h1 class="mb-3">Directory</h1>
+  <div class="landing-about-lead mb-4" style="max-width: 56rem;">
+    <p>GoLocal is a directory of local businesses that can cater your next meeting or event, created by the Center for Shared Prosperity and based on suggestions from the CMU community.</p>
+    <p class="mb-0">Is your favorite local place missing? Email the <a href="mailto:centerforsharedprosperity@gmail.com">Center for Shared Prosperity</a> to suggest a new vendor.</p>
   </div>
-  <br/>
-  <h4>Partner Icons</h4>
-  <div class="csp-search-icon-key-legend">
-    <table>
-      <tr>
-        <td><img src="/assets/food-truck.png" title="This Business operates as a Food Truck"/></td><td>This business operates as a food truck and delivers to campus.</td>
-      </tr>
-      <tr>
-        <td><img src="/assets/on-campus.png" title="This Business is located on CMU campus"/></td><td>This is a campus business that is locally owned.</td>
-      </tr>
-      <tr>
-        <td><img src="/assets/phdc.png" title="This is a PHDC Business"/></td><td>This business is incubated by the <a href="https://phdcincubator.org/en/home/" target="_blank">Pittsburgh Hispanic Development Corporation</a>.</td>
-      </tr>
-    </table>
+
+  <div class="landing-directory-search mb-4">
+    <span class="landing-directory-search-icon"><%= landing_svg_icon(:search) %></span>
+    <input type="search" id="directorySearch" class="form-control" placeholder="Search businesses, cuisines, descriptions..." aria-label="Search businesses">
   </div>
-  <br/>
-  <div class="csp-search-disclaimer">
-    <p>
-      <i><a href="https://www.cmu.edu/contracts/">University Contracts</a> review and approval is needed when bringing full service catering or a food truck to campus. See this <a href="https://drive.google.com/file/d/1thqLPw7877Q0jA0PV1pqgwGGyaU4F6gd/view?usp=drive_link">handy guide from UCO</a> on what they review for catering and dining services.</i>
-    </p>
-  </div>
-  <br/>
-  <br/>
-</div>
-<br/>
-<div class="container px-4" id="business3-list-header">
-  <br/>
-  <br/>
-  <h2>Businesses</h2>
-  <hr/>
-  <br/>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-5 gy-5">
-    <% @businesses.each do |business| %>
-    <div class="col">
-          <a style="display:block; color: inherit; text-decoration: inherit;" href="/businesses/<%=business.id%>">
-              <div class="p-3 border bg-light">
-                <img src="<%= (business.featured_image.blank? ? (business.logo.blank? ? "" : url_for(business.logo)) : url_for(business.featured_image)) %>" alt="<%=business.name%>" style="width:100%; height:250px; object-fit: cover;" />
-                <h3><%= business.name %></h3>
-                <div class="headline-description">
-                  <%= image_tag business.is_food_truck ? "/assets/food-truck.png" : "", title: "This Business operates as a Food Truck" %>
-                  <%= image_tag business.is_on_campus ? "/assets/on-campus.png" : "", title: "This Business is located on CMU campus" %>
-                  <%= image_tag business.is_phdc ? "/assets/phdc.png" : "", title: "This is a PHDC Business" %>
-                </div>
-                <div class="headline-description">
-                  <%= business.headline_description %>
-                </div>
-                <div class="csp-index-category"><p>Dietary Restrictions: <span><%= business.generate_span_text_for_dietary_restrictions %></span></p></div>
-                <div class="csp-index-category"><p>Catering Options: <span><%= business.generate_span_text_for_catering_options %></span></p></div>
-                <div class="csp-index-category"><p>Event Sizes: <span><%= business.generate_span_text_for_event_sizes %></span></p></div>
-                <div class="csp-index-keywords nodisplay">
-                  <% business.generate_keywords_for_filter.each do |keyword| %>
-                    <span value="<%= keyword %>" class="badge"><%= @filter_keywords_to_display[keyword.to_sym] %></span>
-                  <% end %>
-                </div>
-              </div>
-          </a>
+
+  <div class="row g-4">
+    <%# Filters %>
+    <div class="col-lg-3">
+      <button class="btn landing-directory-filter-toggle w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#directoryFilters" aria-expanded="false" aria-controls="directoryFilters">
+        Filters <span class="landing-directory-count-badge d-none" data-filter-count></span>
+      </button>
+
+      <aside id="directoryFilters" class="collapse d-lg-block landing-directory-filters mt-3 mt-lg-0">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 class="landing-about-label mb-0">Filters</h2>
+          <button type="button" class="btn btn-link p-0 small landing-business-link d-none" data-filter-clear>Clear all</button>
+        </div>
+
+        <% filter_groups.each do |title, keys| %>
+          <div class="landing-directory-filter-group">
+            <h3><%= title %></h3>
+            <div class="d-flex flex-wrap gap-2">
+              <% keys.each do |key| %>
+                <button type="button" class="landing-filter-chip" data-filter-keyword="<%= key %>" aria-pressed="false"><%= keywords[key] %></button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="landing-directory-filter-group">
+          <h3>Badges</h3>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+            <li><span class="landing-pill landing-pill-gold"><%= landing_icon("food-truck", css_class: "landing-icon-sm") %> Food Truck</span> operates as a food truck and delivers to campus.</li>
+            <li><span class="landing-pill landing-pill-place"><%= landing_icon("location-pin", css_class: "landing-icon-sm") %> On Campus</span> a campus business that is locally owned.</li>
+            <li><span class="landing-pill landing-pill-phdc"><%= landing_icon("buildings", css_class: "landing-icon-sm") %> PHDC</span> incubated by the <a href="https://phdcincubator.org/en/home/" target="_blank" rel="noopener">Pittsburgh Hispanic Development Corporation</a>.</li>
+          </ul>
+        </div>
+
+        <div class="landing-directory-note">
+          <p class="mb-2">Don't forget to contact the <a href="mailto:university-contracts@andrew.cmu.edu">University Contracts Office</a> before you bring a food truck or caterer to campus for a full-service event.</p>
+          <p class="mb-0"><a href="https://www.cmu.edu/contracts/" target="_blank" rel="noopener">University Contracts</a> review and approval is needed when bringing full service catering or a food truck to campus. See this <a href="https://drive.google.com/file/d/1thqLPw7877Q0jA0PV1pqgwGGyaU4F6gd/view?usp=drive_link" target="_blank" rel="noopener">handy guide from UCO</a> on what they review for catering and dining services.</p>
+        </div>
+      </aside>
     </div>
-    <% end %>
+
+    <%# Results %>
+    <div class="col-lg-9">
+      <p class="landing-directory-count mb-3" data-results-count>Showing <%= @businesses.size %> businesses</p>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-4" data-results-grid>
+        <% @businesses.each do |business| %>
+          <div class="col" data-business
+               data-keywords="<%= business.generate_keywords_for_filter.join(' ') %>"
+               data-search="<%= [business.name, business.headline_description, business.cuisines.map(&:name)].flatten.compact.join(' ').downcase %>">
+            <%= render "landing/business_card", business: business %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="text-center py-5 d-none" data-results-empty>
+        <p class="landing-about-lead">No businesses match your search and filters.</p>
+        <button type="button" class="btn landing-btn-visit" data-filter-clear>Clear filters</button>
+      </div>
+
+      <div class="d-none" data-others-section>
+        <div class="landing-divider my-5"><span>Other Businesses</span></div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-4 landing-directory-others" data-others-grid></div>
+      </div>
+    </div>
   </div>
+
+  <% if logged_in? and can? :create, Business %>
+    <div class="mt-5 small"><%= link_to "Create new", new_business_path %></div>
+  <% end %>
 </div>
-
-<div class="container px-4" id="business2-list-header">
-  <br/>
-  <br/>
-  <h2>Filtered Results</h2>
-  <hr/>
-  <br/>
-  <div id="business2-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-5 gy-5">
-    <!-- script: populateViews() -->
-  </div>
-</div>
-<div class="container px-4" id="business-list-header">
-  <br/>
-  <br/>
-  <h2>All Businesses</h2>
-  <hr/>
-  <br/>
-  <div id="business-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-5 gy-5">
-    <!-- script: populateViews() -->
-  </div>
-</div>
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-<% if logged_in? and can? :create, Business %>
-<%= link_to "Create new", new_business_path %>
-<% end %>
-
 
 <script>
+  // Directory search and filters. Businesses matching every selected filter (and the search text)
+  // are listed first; when filters are on, the rest are shown faded under "Other Businesses".
+  (function () {
+    var root = document.querySelector(".landing-directory");
+    if (!root) return;
+    var resultsGrid = root.querySelector("[data-results-grid]");
+    var othersGrid = root.querySelector("[data-others-grid]");
+    var othersSection = root.querySelector("[data-others-section]");
+    var emptyState = root.querySelector("[data-results-empty]");
+    var countEl = root.querySelector("[data-results-count]");
+    var countBadge = root.querySelector("[data-filter-count]");
+    var search = root.querySelector("#directorySearch");
+    var cards = Array.prototype.slice.call(root.querySelectorAll("[data-business]"));
+    var total = cards.length;
 
-// JSON Array representing each business and its fields (to display on list)
-var js_businesses = <%= raw @js_businesses %>;
-
-// JSON Object that maps keyword identifiers to their display names
-var js_filter_keywords_to_display = <%= raw @js_filter_keywords_to_display %>;
-
-// array of keywords;
-var keywordsSelected = [];
-
-// seed for randomizing the position of businesses that share the same number of keywords
-var today = new Date();
-var randomSeed = ""+today.getDate()+today.getMonth()+today.getYear();
-
-var listFiltered = [];
-var listAll = [];
-
-
-// helper functions
-
-function updateKeywordsSelected() {
-  // https://api.jquery.com/map/
-  keywordsSelected = $("div.csp-search-keywords span.keywords-selected").map(function() {
-    return $(this).attr("value");
-  }).get();
-}
-
-function intersectArray(array1, array2) {
-  // https://stackoverflow.com/questions/1885557/simplest-code-for-array-intersection-in-javascript
-  return array1.filter(value => array2.includes(value));
-}
-
-// find all items in array1 that are NOT in array2
-function componentArray(array1, array2) {
-  var result = [];
-  array1.forEach(function(item) {
-    if (!(array2.includes(item))) {
-      result.push(item);
+    // Same order all day, different order each day (seeded shuffle).
+    var d = new Date();
+    var seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    function random() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(random() * (i + 1));
+      var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
     }
-  });
-  return result;
-}
 
-function intersectArrayWithKeywords(array, keywords) {
-  var result = [];
-  array.forEach(function (item) {
-    for (i=0; i<keywords.length; i++) {
-      if (!(item.keywords.includes(keywords[i]))) {
+    function selectedKeywords() {
+      return Array.prototype.map.call(root.querySelectorAll("[data-filter-keyword][aria-pressed='true']"), function (b) {
+        return b.dataset.filterKeyword;
+      });
+    }
+
+    function update() {
+      var selected = selectedKeywords();
+      var query = search.value.trim().toLowerCase();
+      var matches = [], others = [];
+      cards.forEach(function (card) {
+        var keys = card.dataset.keywords.split(" ");
+        var ok = selected.every(function (k) { return keys.indexOf(k) !== -1; }) &&
+                 (!query || card.dataset.search.indexOf(query) !== -1);
+        (ok ? matches : others).push(card);
+      });
+      matches.forEach(function (c) { resultsGrid.appendChild(c); });
+      others.forEach(function (c) { othersGrid.appendChild(c); });
+
+      var filtering = selected.length > 0 || query.length > 0;
+      othersSection.classList.toggle("d-none", !filtering || others.length === 0);
+      emptyState.classList.toggle("d-none", matches.length > 0);
+      countEl.textContent = filtering
+        ? "Showing " + matches.length + " of " + total + " businesses"
+        : "Showing " + total + " businesses";
+      root.querySelectorAll("[data-filter-clear]").forEach(function (b) {
+        if (b.closest("aside")) b.classList.toggle("d-none", !filtering);
+      });
+      countBadge.textContent = selected.length;
+      countBadge.classList.toggle("d-none", selected.length === 0);
+    }
+
+    root.addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-filter-keyword]");
+      if (chip) {
+        chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        update();
         return;
       }
-    }
-    result.push(item);
-  });
-  return result;
-}
-
-function trulyRandomCompare() {
-  return Math.floor(Math.random()*3) - 1;
-}
-
-function randomCompare(a, b, seed) {
-  // compare based on length of string (either 0 or 1)
-  // NOTE: this function does not mathematically guarantee the same sorting for all permutations of a given Array
-  var x = (a.length + seed) % 2;
-  var y = (b.length + seed) % 2;
-  return x-y;
-}
-
-function ascendingCompare(a, b) {
-  return a.localeCompare(b);
-}
-
-function generateSortFunctionWithAscendingNames(keywords) {
-  return (function(a, b) {
-    // #-matching-keywords in descending order
-    var s1 = (intersectArray(keywords, b.keywords).length - intersectArray(keywords, a.keywords).length);
-    // Name in ascending order (i.e. A-Z)
-    var s2 = ascendingCompare(a.name, b.name);
-    return (2 * s1) + s2;
-  });
-}
-
-function generateSortFunctionWithRandomSeed(seed) {
-  return (function(a, b) {
-    var s2 = randomCompare(a.name, b.name, seed);
-    //var s2 = trulyRandomCompare();
-    return s2;
-  });
-}
-
-function generateSortFunctionWithRandomSeed_AndKeywords(keywords, seed) {
-  return (function(a, b) {
-    // #-matching-keywords in descending order
-    var s1 = (intersectArray(keywords, b.keywords).length - intersectArray(keywords, a.keywords).length);
-    // intermediate function: takes 2 names and random Seed (today's Date) as input, outputs value to use for s2
-    // TODO Q: must this be transitive? because you may end up having A < B, B < C, and not A < C
-    var s2 = randomCompare(a.name, b.name, seed);
-    //var s2 = trulyRandomCompare();
-    return (2 * s1) + s2;
-  });
-}
-
-// returns a function (i.e. compareFunction) that is passed into the sort() function.
-function generateSortFunction(keywords) {
-  //// NOTE: choose one
-
-  // // sort function with ascending names for businesses with the same number of keywords
-  // return generateSortFunctionWithAscendingNames(keywords);
-
-  // sort function with randomized position for busineses with the same number of keywords
-  return generateSortFunctionWithRandomSeed(keywords, parseInt(randomSeed));
-}
-
-function generateSortFunctionNoKeywords() {
-  return generateSortFunctionWithRandomSeed(parseInt(randomSeed));
-}
-
-
-// DOM manipulation functions
-
-function createDivForBusinessWithOpacity(business, withOpacity) {
-  // see "Creating New Elements": https://api.jquery.com/jQuery/#jQuery2
-  var divCol = (withOpacity) ? $("<div class=\"col\" style=\"opacity:0.5;\" />") : $("<div class=\"col\" />");
-  var aLink = $('<a style="display:block; color: inherit; text-decoration: inherit;" href="'+business.link+'" />');
-  var div2 = $('<div class="p-3 border bg-light" />');
-  var urlfor_image = !(business.featured_image) ? business.logo : business.featured_image;
-  var img = $('<img src="'+urlfor_image+'" alt="'+business.name+'" style="width:100%; height:250px; object-fit: contain;" />');
-  var h3 = $('<h3>'+business.name+'</h3>');
-  var divIndicators = $('<div class="headline-description">'+(!(business.is_food_truck) ? "" : "<img src='/assets/food-truck.png' title='This Business operates as a Food Truck'/>")+(!(business.is_on_campus) ? "" : "<img src='/assets/on-campus.png' title='This Business is located on CMU campus'/>")+(!(business.is_phdc) ? "" : "<img src='/assets/phdc.png' title='This is a PHDC Business'/>")+'</div>');
-  //(!(business.is_phdc) ? "" : "<img src='/assets/phdc.png' title='This is a PHDC Business'/>")
-  //TODO PHDC
-  var divHeadline = $('<div class="headline-description">'+business.headline_description+'</div>');
-  var divCategories = $('<div class="csp-index-category"><p>Dietary Restrictions: <span>'+business.span_text_for_dietary_restrictions+'</span></p></div><div class="csp-index-category"><p>Catering Options: <span>'+business.span_text_for_catering_options+'</span></p></div><div class="csp-index-category"><p>Event Sizes: <span>'+business.span_text_for_event_sizes+'</span></p></div>');
-  var divKeywords = $('<div class="csp-index-keywords nodisplay" />');
-
-  var listSpans = business.keywords.map( function(item) {
-    var display = js_filter_keywords_to_display[item];
-    var classesForCss = keywordsSelected.includes(item) ? " keywords-selected" : "";
-    return $('<span value="'+item+'" class="badge'+classesForCss+'">'+display+'</span>');
-  });
-
-  // construction
-  listSpans.forEach(function(item) {
-    divKeywords.append(item);
-  });
-  div2.append(img);
-  div2.append(h3);
-  div2.append(divIndicators);
-  div2.append(divHeadline);
-  div2.append(divCategories);
-  div2.append(divKeywords);
-  aLink.append(div2);
-  divCol.append(aLink);
-
-  return divCol;
-}
-
-function createDivForBusiness(business) {
-  // see "Creating New Elements": https://api.jquery.com/jQuery/#jQuery2
-  var divCol = $("<div class=\"col\" />");
-  var aLink = $('<a style="display:block; color: inherit; text-decoration: inherit;" href="'+business.link+'" />');
-  var div2 = $('<div class="p-3 border bg-light" />');
-  var urlfor_image = !(business.featured_image) ? business.logo : business.featured_image;
-  var img = $('<img src="'+urlfor_image+'" alt="'+business.name+'" style="width:100%; height:250px; object-fit: cover;" />');
-  var h3 = $('<h3>'+business.name+'</h3>');
-  var divIndicators = $('<div class="headline-description">'+(!(business.is_food_truck) ? "" : "<img src='/assets/food-truck.png' title='This Business operates as a Food Truck'/>")+(!(business.is_on_campus) ? "" : "<img src='/assets/on-campus.png' title='This Business is located on CMU campus'/>")+(!(business.is_phdc) ? "" : "<img src='/assets/phdc.png' title='This is a PHDC Business'/>")+'</div>');
-  //(!(business.is_phdc) ? "" : "<img src='/assets/phdc.png' title='This is a PHDC Business'/>")
-  // TODO PHDC
-  var divHeadline = $('<div class="headline-description">'+business.headline_description+'</div>');
-  var divCategories = $('<div class="csp-index-category"><p>Dietary Restrictions: <span>'+business.span_text_for_dietary_restrictions+'</span></p></div><div class="csp-index-category"><p>Catering Options: <span>'+business.span_text_for_catering_options+'</span></p></div><div class="csp-index-category"><p>Event Sizes: <span>'+business.span_text_for_event_sizes+'</span></p></div>');
-  var divKeywords = $('<div class="csp-index-keywords nodisplay" />');
-
-  var listSpans = business.keywords.map( function(item) {
-    var display = js_filter_keywords_to_display[item];
-    var classesForCss = keywordsSelected.includes(item) ? " keywords-selected" : "";
-    return $('<span value="'+item+'" class="badge'+classesForCss+'">'+display+'</span>');
-  });
-
-  // construction
-  listSpans.forEach(function(item) {
-    divKeywords.append(item);
-  });
-  div2.append(img);
-  div2.append(h3);
-  div2.append(divIndicators);
-  div2.append(divHeadline);
-  div2.append(divCategories);
-  div2.append(divKeywords);
-  aLink.append(div2);
-  divCol.append(aLink);
-
-  return divCol;
-}
-
-function businessListClear() {
-  $("#business-list").children().remove();
-  $("#business2-list").children().remove();
-}
-
-function businessListAppend(jsonArray, withOpacity) {
-  if (jsonArray.length == 0) {
-    $("#business-list-header").hide();
-  } else {
-    $("#business-list-header").show();
-  }
-  jsonArray.forEach(function(item) {
-    // TODO call createDivForBusiness only once?
-    // NOTE: alternatively you can jquery select keywords as $('span[value="offers_delivery"]')
-    $("#business-list").append( createDivForBusinessWithOpacity(item, withOpacity) );
-  });
-}
-
-function business2ListAppend(jsonArray) {
-  if (jsonArray.length == 0) {
-    $("#business2-list-header").hide();
-  } else {
-    $("#business2-list-header").show();
-  }
-  jsonArray.forEach(function(item) {
-    // TODO call createDivForBusiness only once?
-    // NOTE: alternatively you can jquery select keywords as $('span[value="offers_delivery"]')
-    $("#business2-list").append( createDivForBusiness(item) );
-  });
-}
-
-function populateViews(list1, list2) {
-  businessListClear();
-  if (list2.length == 0) {
-    if (keywordsSelected.length == 0) {
-      businessListAppend(list1, false);
-      business2ListAppend(list2);
-    } else {
-      business2ListAppend(list1);
-      businessListAppend([]);
-    }
-  } else {
-    business2ListAppend(list1);
-    businessListAppend(list2, true);
-  }
-}
-
-function updateViewsFromKeywords() {
-  var tempList = structuredClone(js_businesses);
-  listFiltered = intersectArrayWithKeywords(tempList, keywordsSelected);
-  listAll = componentArray(tempList, listFiltered);
-  populateViews(listFiltered.sort(generateSortFunctionNoKeywords()), listAll.sort(generateSortFunctionNoKeywords()));
-}
-
-
-var filtersEnabled = false;
-// document on-ready, listeners, initializers
-window.onload = function () {
-  $("#filter-options").hide();
-  $("#business2-list-header").hide();
-  $("#business-list-header").hide();
-  $("div.csp-search-keywords a:not(#csp-search-clear)").on("click", function(event) {
-    if (filtersEnabled) {
-      var target = event.target;
-      $(target).toggleClass("keywords-selected");
-      //console.log("Toggle keyword: " + target.textContent + ", value=" + $(target).attr("value"));
-      updateKeywordsSelected();
-      updateViewsFromKeywords();
-    }
-  });
-  $("#csp-search-clear").on("click", function(event) {
-    $("div.csp-search-keywords span").removeClass("keywords-selected");
-    keywordsSelected = [];
-    updateViewsFromKeywords();
-  });
-
-  // ASSERT: no filters selected on page load
-  //populateViews(js_businesses);
-  updateViewsFromKeywords();
-
-  filtersEnabled = true;
-  $("#filter-options").show();
-  $("#business3-list-header").hide();
-};
-
+      if (e.target.closest("[data-filter-clear]")) {
+        root.querySelectorAll("[data-filter-keyword]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        search.value = "";
+        update();
+      }
+    });
+    search.addEventListener("input", update);
+    update();
+  })();
 </script>
