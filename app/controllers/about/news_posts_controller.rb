@@ -1,6 +1,6 @@
 class About::NewsPostsController < ApplicationController
 
-  layout "application_front"
+  layout "landing"
 
   def index
     @news_posts = NewsPost.where(published: true).order(created_at: :desc)

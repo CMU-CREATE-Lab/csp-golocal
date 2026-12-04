@@ -1,20 +1,14 @@
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag "about", "data-turbo-track": "reload" %>
-<% end %>
+<%# News post (landing layout styles) %>
+<% content_for :title, @news_post.title %>
 
-<% content_for :body do %>
+<div class="container landing-about py-5" style="max-width: 48rem;">
+  <%= link_to "← All News", about_news_index_path, class: "landing-news-back d-inline-block mb-4" %>
 
-    <div id="<%= dom_id @news_post %>">
-      <h1><%= @news_post.title %></h1>
-      <h3><i>Created: <%= @news_post.created_at.strftime("%B %d, %Y") %></i></h3>
-    </div>
-
-    <hr/>
-
-    <div>
+  <article id="<%= dom_id @news_post %>">
+    <p class="landing-news-date"><%= news_post_date(@news_post) %></p>
+    <h1 class="mb-4"><%= @news_post.title %></h1>
+    <div class="landing-news-body">
       <%= @html_content %>
     </div>
-
-<% end %>
-
-<%= render 'about/about_layout' %>
+  </article>
+</div>

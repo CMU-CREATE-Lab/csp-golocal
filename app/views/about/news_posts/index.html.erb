@@ -1,23 +1,24 @@
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag "about", "data-turbo-track": "reload" %>
-<% end %>
+<%# News index (landing layout styles) %>
+<% content_for :title, "News" %>
 
-<% content_for :body do %>
+<div class="container landing-about py-5" style="max-width: 56rem;">
+  <h1>News</h1>
 
-  <% @news_posts.each do |news_post| %>
-
-    <div class="row" style="margin-bottom: 45px;">
-      <div id="<%= dom_id news_post %>">
-        <h1><%= news_post.title %></h1>
-        <h3><i>Created: <%= news_post.created_at.strftime("%B %d, %Y") %></i></h3>
-      </div>
-      <p>
-        <%= link_to "Read more", about_news_path(news_post.id) %>
-      </p>
+  <% if @news_posts.any? %>
+    <div class="d-flex flex-column gap-4">
+      <% @news_posts.each do |news_post| %>
+        <article id="<%= dom_id news_post %>" class="landing-news-card">
+          <p class="landing-news-date"><%= news_post_date(news_post) %></p>
+          <h2 class="h4 fw-bold mb-3">
+            <%= link_to news_post.title, about_news_path(news_post.id), class: "stretched-link text-decoration-none" %>
+          </h2>
+          <% excerpt = news_post_excerpt(news_post) %>
+          <% if excerpt.present? %><p class="mb-3"><%= excerpt %></p><% end %>
+          <span class="landing-news-more">Read more &rarr;</span>
+        </article>
+      <% end %>
     </div>
-
+  <% else %>
+    <p class="landing-about-lead">No news yet. Check back soon!</p>
   <% end %>
-
-<% end %>
-
-<%= render 'about/about_layout' %>
+</div>

@@ -310,3 +310,30 @@ $btn-font-weight: 600;
   --bs-accordion-btn-focus-box-shadow: none;
   .accordion-button { font-weight: 600; }
 }
+
+/* ---------- News pages ---------- */
+.landing-news-card {
+  position: relative;
+  padding: 2rem;
+  background-color: $landing-stone;
+  border: 2px solid $landing-ink;
+  border-radius: .75rem;
+  transition: box-shadow .2s;
+  &:hover { box-shadow: 0 10px 15px rgba(0, 0, 0, .1); }
+  .landing-news-more { font-size: .875rem; font-weight: 600; color: $landing-sky; }
+}
+.landing-news-date { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; color: $landing-sky; margin-bottom: .5rem; }
+.landing-news-back { font-size: .875rem; font-weight: 600; text-decoration: none; &:hover { color: $landing-sky; } }
+.landing-news-body {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  border-top: 2px solid $landing-ink;
+  padding-top: 2rem;
+  h1, h2, h3, h4 { font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; }
+  a { color: $landing-sky; }
+  img { max-width: 100%; height: auto; border-radius: .75rem; }
+  blockquote { border-left: 4px solid $landing-lime; padding-left: 1rem; font-style: italic; }
+  table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+  th, td { border: 1px solid $landing-ink; padding: .5rem .75rem; }
+  pre { background-color: $landing-stone; padding: 1rem; border-radius: .5rem; }
+}
