@@ -156,10 +156,10 @@
         <% if b.menu_link.present? || b.website_link.present? %>
           <div class="d-grid gap-2">
             <% if b.menu_link.present? %>
-              <a href="<%= b.menu_link %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-cta d-inline-flex justify-content-center align-items-center gap-2">View Menu <%= landing_svg_icon(:external_link, size: 16) %></a>
+              <a href="<%= landing_external_url(b.menu_link) %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-cta d-inline-flex justify-content-center align-items-center gap-2">View Menu <%= landing_svg_icon(:external_link, size: 16) %></a>
             <% end %>
             <% if b.website_link.present? %>
-              <a href="<%= b.website_link %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit d-inline-flex justify-content-center align-items-center gap-2 py-3">Visit Website <%= landing_svg_icon(:external_link, size: 16) %></a>
+              <a href="<%= landing_external_url(b.website_link) %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit d-inline-flex justify-content-center align-items-center gap-2 py-3">Visit Website <%= landing_svg_icon(:external_link, size: 16) %></a>
             <% end %>
           </div>
         <% end %>
@@ -188,7 +188,7 @@
             <h2 class="landing-about-label mb-2">Follow</h2>
             <div class="d-flex flex-wrap gap-2">
               <% b.business_social_media_sites.each do |site| %>
-                <%= link_to image_tag(site.social_media_site.logo, height: 36, alt: site.social_media_site.name), site.url, target: "_blank", rel: "noopener noreferrer" %>
+                <%= link_to image_tag(site.social_media_site.logo, height: 36, alt: site.social_media_site.name), landing_external_url(site.url), target: "_blank", rel: "noopener noreferrer" %>
               <% end %>
             </div>
           </div>

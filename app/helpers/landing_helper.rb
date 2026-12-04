@@ -31,6 +31,16 @@ module LandingHelper
     ]
   end
 
+  # Links saved without a scheme ("foo.com") are treated by browsers as paths on this site
+  # (127.0.0.1:3000/foo.com), so add https:// unless the URL already has a scheme or is
+  # site-relative. Also accepts protocol-relative ("//foo.com") URLs.
+  def landing_external_url(url)
+    url = url.to_s.strip
+    return nil if url.empty?
+    return url if url.match?(%r{\A([a-z][a-z0-9+.\-]*://|mailto:|tel:)}i) || url.start_with?("/")
+    "https://#{url}"
+  end
+
   def landing_instagram_url
     "https://instagram.com/#{LANDING_INSTAGRAM_HANDLE.delete('@')}"
   end

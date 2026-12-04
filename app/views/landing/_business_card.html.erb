@@ -42,7 +42,7 @@
     <% visit_link = business.menu_link.presence || business.website_link.presence %>
     <% if visit_link %>
       <div class="landing-card-footer d-flex justify-content-end pt-2">
-        <a href="<%= visit_link %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit">Order / Visit</a>
+        <a href="<%= landing_external_url(visit_link) %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit">Order / Visit</a>
       </div>
     <% end %>
   </div>
