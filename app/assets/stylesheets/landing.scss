@@ -373,6 +373,10 @@ $btn-font-weight: 600;
     border-radius: .75rem;
     padding: 1.5rem;
   }
+  // Sticky without a z-index, so it scrolls under the sticky nav (Bootstrap's sticky-lg-top ties the nav's z-index and wins)
+  .landing-business-sidebar {
+    @include media-breakpoint-up(lg) { position: sticky; top: 6rem; }
+  }
   .landing-business-leadtime {
     background-color: $landing-cream;
     border: 1px solid $landing-ink;
