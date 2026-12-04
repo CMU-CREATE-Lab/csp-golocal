@@ -1,186 +1,222 @@
-<p style="color: green"><%= notice %></p>
+<%# Business page (landing layout styles; based on demo: restaurant-detail-modal.tsx) %>
+<% content_for :title, @business.name %>
+<% b = @business %>
+<% catering_services = [[b.cater_pick_up, "Pick Up"], [b.cater_drop_off, "Drop Off"], [b.cater_setup, "Setup"], [b.cater_full_service, "Full Service"]].select(&:first).map(&:last) %>
+<% lead_times = [
+     [b.handles_small_cater_size, "Small", b.small_cater_size_lead_time],
+     [b.handles_medium_cater_size, "Medium", b.medium_cater_size_lead_time],
+     [b.handles_large_cater_size, "Large", b.large_cater_size_lead_time],
+     [b.handles_xlarge_cater_size, "X-Large", b.xlarge_cater_size_lead_time],
+   ].select(&:first) %>
+<% services = [
+     [b.offers_delivery, "Offers Delivery"], [b.offers_catering, "Offers Catering"],
+     [b.handles_tax_exemption, "Handles Tax Exemptions"], [b.is_food_truck, "Food Truck"],
+     [b.is_on_campus, "On-Campus"], [b.is_phdc, "PHDC Business"],
+   ] %>
 
-<% unless @business.logo.blank? %>
-<div class="text-center">
-  <%= image_tag(@business.logo, height: "400") %>
-</div>
-<% end %>
+<div class="container-xl landing-about landing-business py-4 py-md-5">
+  <% if notice.present? %><div class="alert alert-success"><%= notice %></div><% end %>
 
-<div class="text-center">
-  <h1><%= @business.name %></h1>
+  <%= link_to "← Back to Directory", businesses_path, class: "landing-news-back d-inline-block mb-4" %>
 
-  <div class="headline-description">
-    <%= @business.headline_description %>
-  </div>
-
-  <% unless @business.gallery.empty? %>
-  <div class="container">
-      <h4>Photo Gallery</h4>
-      <div id="myCarousel" class="carousel slide" data-ride="carousel">
-        <!-- Indicators -->
-        <ol class="carousel-indicators">
-          <% first_indicator = true %>
-          <% @business.gallery.each_with_index do |photo, i| %>
-          <% if first_indicator %>
-          <li data-target="#myCarousel" data-slide-to="<%=i%>" class="active"></li>
-          <% else %>
-          <li data-target="#myCarousel" data-slide-to="<%=i%>"></li>
-          <% end %>
-          <% end %>
-        </ol>
-
-        <!-- Wrapper for slides -->
-        <div class="carousel-inner">
-        <% first_inner = true %>
-        <% @business.gallery.each do |photo| %>
-          <% if first_inner %>
-          <% first_inner = false %>
-          <div class="item active">
-          <% else %>
-          <div class="item">
-          <% end %>
-            <%= image_tag(photo, height: '100%') %>
-          </div>
-        <% end %>
-        </div>
-
-        <!-- Left and right controls -->
-        <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-          <span class="glyphicon glyphicon-chevron-left"></span>
-          <span class="sr-only">Previous</span>
-        </a>
-        <a class="right carousel-control" href="#myCarousel" data-slide="next">
-          <span class="glyphicon glyphicon-chevron-right"></span>
-          <span class="sr-only">Next</span>
-        </a>
-      </div>
-  </div>
+  <% if b.featured_image.attached? %>
+    <div class="landing-business-hero mb-4">
+      <%= image_tag b.featured_image, alt: b.name %>
+    </div>
   <% end %>
-</div>
 
-<div class="container">
-  <div class="row">
-    <div class="col-md-10 col-lg-10">
-
-      <div class="container csp-keywords">
-        <% @business.generate_keywords_for_filter.each do |keyword| %>
-        <span value="<%= keyword %>" class="badge"><%= @filter_keywords_to_display[keyword.to_sym] %></span>
+  <%# Title row %>
+  <div class="d-flex align-items-center gap-3 gap-md-4 mb-3">
+    <% if b.logo.attached? %>
+      <div class="landing-business-logo flex-shrink-0"><%= image_tag b.logo, alt: "#{b.name} logo" %></div>
+    <% end %>
+    <div>
+      <h1 class="mb-2"><%= b.name %></h1>
+      <div class="d-flex flex-wrap gap-2">
+        <% b.cuisines.each do |cuisine| %>
+          <span class="landing-pill landing-pill-cuisine"><%= cuisine.name %></span>
+        <% end %>
+        <% if b.is_on_campus %>
+          <span class="landing-pill landing-pill-place"><%= landing_icon("location-pin", css_class: "landing-icon-sm") %> On Campus</span>
         <% end %>
       </div>
-      <br/>
-
-      <div class="row">
-        <div class="col-md-6 col-lg-6">
-          <p><%= @business.offers_delivery ? "✅" : "❌" %> Offers Delivery</p>
-          <p><%= @business.offers_catering ? "✅" : "❌" %> Offers Catering</p>
-          <p><%= @business.handles_tax_exemption ? "✅" : "❌" %> Handles Tax Exemptions</p>
-          <p><%= @business.is_food_truck ? "✅" : "❌" %> Food Truck</p>
-          <p><%= @business.is_on_campus ? "✅" : "❌" %> On-Campus</p>
-          <p><%= @business.is_phdc ? "✅" : "❌" %> PHDC Business</p>
-        </div>
-        <div class="col-md-6 col-lg-6">
-          <p><%= @business.vegetarian_options ? "✅" : "❌" %> Vegetarian Options</p>
-          <p><%= @business.vegan_options ? "✅" : "❌" %> Vegan Options</p>
-          <p><%= @business.gluten_free_options ? "✅" : "❌" %> Gluten-free Options</p>
-          <p><%= @business.halal_options ? "✅" : "❌" %> Halal Options</p>
-        </div>
-      </div>
-
-      <h4>Business Information</h4>
-
-      <!-- Shout-out to https://glyphicons.com/ -->
-      <% unless @business.website_link.blank? %><h5><a target="_blank" href="<%= @business.website_link %>"><span class="glyphicon glyphicon-globe"></span> Website (Link)</a></h5><% end %>
-      <% unless @business.menu_link.blank? %><h5><a target="_blank" href="<%= @business.menu_link %>"><span class="glyphicon glyphicon-paperclip"></span> Menu (Link)</a></h5><% end %>
-<% unless @business.address.blank? %>
-      <h5><a target="_blank" href="http://maps.google.com/?q=<%= @business.address %>"><span class="glyphicon glyphicon-map-marker"></span> Address (Google Maps) <p><%= @business.address %></p></a></h5>
-<% end %>
-      <div class="row">
-        <div class="col-md-10 col-lg-10">
-          <% @business.business_social_media_sites.each do |business_social_media_site| %>
-          <%= link_to(image_tag(business_social_media_site.social_media_site.logo, height: "48"), business_social_media_site.url, target: '_blank') %>
-          <% end %>
-          <br/>
-        </div>
-      </div>
-<% unless @business.delivery_information.blank? %>
-      <h5>Delivery Information: <%= @business.delivery_information %></h5>
-<% end %>
-
-      <br/>
-
-      <h4>Business Hours</h4>
-      <%= simple_format @business.business_hours %>
-
-      <br/>
-
-<% if @business.offers_catering %>
-      <h4>Catering Hours</h4>
-      <%= simple_format @business.catering_hours %>
-
-      <div class="row">
-        <% if @business.handles_small_cater_size %>
-        <div class="col-sm-12 col-md-6">
-          <br/>
-          <h5><b>Lead Time (Small Cater Size)</b></h5>
-          <i><%= simple_format @business.small_cater_size_lead_time %></i>
-        </div>
-        <% end %>
-
-        <% if @business.handles_medium_cater_size %>
-        <div class="col-sm-12 col-md-6">
-          <br/>
-          <h5><b>Lead Time (Medium Cater Size)</b></h5>
-          <i><%= simple_format @business.medium_cater_size_lead_time %></i>
-        </div>
-        <% end %>
-
-        <% if @business.handles_large_cater_size %>
-        <div class="col-sm-12 col-md-6">
-          <br/>
-          <h5><b>Lead Time (Large Cater Size)</b></h5>
-          <i><%= simple_format @business.large_cater_size_lead_time %></i>
-        </div>
-        <% end %>
-
-        <% if @business.handles_xlarge_cater_size %>
-        <div class="col-sm-12 col-md-6">
-          <br/>
-          <h5><b>Lead Time (X-Large Cater Size)</b></h5>
-          <i><%= simple_format @business.xlarge_cater_size_lead_time %></i>
-        </div>
-        <% end %>
-      </div>
-<% end %>
-
-      <br/>
-
-<% unless @business.contact_email.blank? and @business.contact_phone.blank? and @business.contact_name_description.blank? %>
-      <h4>Contact</h4>
-      <p><i>(<%= @business.contact_name_description %>)</i></p>
-      <% unless @business.contact_email.blank? %><h5>Email: <%= @business.contact_email %></h5><% end %>
-      <% unless @business.contact_phone.blank? %><h5>Phone: <%= @business.contact_phone %></h5><% end %>
-<% end %>
-
-      <br/>
-
-<% unless @business.bio.blank? %>
-      <h4>Bio</h4>
-      <p><i><%= @business.bio %></i></p>
-<% end %>
-
-      <br/>
-
     </div>
   </div>
-</div>
 
-<br/>
-<br/>
-<br/>
+  <% if b.headline_description.present? %>
+    <p class="landing-business-headline"><%= b.headline_description %></p>
+  <% end %>
 
-<% if logged_in? and can? :edit, Business %>
-<div class="container">
-  <%= link_to "Edit this business", edit_business_path(@business) %> |
-  <%= link_to "Back to businesses", businesses_path %>
+  <div class="row g-4 g-lg-5 mt-1">
+    <%# Main column %>
+    <div class="col-lg-8 d-flex flex-column gap-4">
+
+      <% badges = landing_dietary_badges(b) %>
+      <% if badges.any? || b.offers_catering || b.is_food_truck || b.is_phdc %>
+        <div class="d-flex flex-wrap gap-2">
+          <% badges.each do |label, icon, css| %>
+            <span class="landing-pill landing-pill-lg <%= css %>"><%= landing_icon(icon, css_class: "landing-icon-sm") %> <%= label %></span>
+          <% end %>
+          <% if b.offers_catering %>
+            <span class="landing-pill landing-pill-lg landing-pill-gold"><%= landing_icon("catering", css_class: "landing-icon-sm") %> Catering Available</span>
+          <% end %>
+          <% if b.is_food_truck %>
+            <span class="landing-pill landing-pill-lg landing-pill-gold"><%= landing_icon("food-truck", css_class: "landing-icon-sm") %> Food Truck</span>
+          <% end %>
+          <% if b.is_phdc %>
+            <span class="landing-pill landing-pill-lg landing-pill-phdc"><%= landing_icon("buildings", css_class: "landing-icon-sm") %> PHDC Incubated Business</span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if b.bio.present? %>
+        <section>
+          <h2 class="landing-about-label mb-3">About</h2>
+          <div class="landing-about-lead"><%= simple_format b.bio %></div>
+        </section>
+      <% end %>
+
+      <% if b.gallery.attached? %>
+        <section>
+          <h2 class="landing-about-label mb-3">Photo Gallery</h2>
+          <div id="businessGallery" class="carousel slide landing-business-gallery" data-bs-ride="false">
+            <% if b.gallery.size > 1 %>
+              <div class="carousel-indicators">
+                <% b.gallery.each_with_index do |_, i| %>
+                  <button type="button" data-bs-target="#businessGallery" data-bs-slide-to="<%= i %>" class="<%= 'active' if i.zero? %>" <%= 'aria-current="true"'.html_safe if i.zero? %> aria-label="Photo <%= i + 1 %>"></button>
+                <% end %>
+              </div>
+            <% end %>
+            <div class="carousel-inner">
+              <% b.gallery.each_with_index do |photo, i| %>
+                <div class="carousel-item <%= 'active' if i.zero? %>">
+                  <%= image_tag photo, alt: "#{b.name} photo #{i + 1}", class: "d-block w-100" %>
+                </div>
+              <% end %>
+            </div>
+            <% if b.gallery.size > 1 %>
+              <button class="carousel-control-prev" type="button" data-bs-target="#businessGallery" data-bs-slide="prev">
+                <span class="landing-business-gallery-btn"><%= landing_svg_icon(:chevron_left) %></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#businessGallery" data-bs-slide="next">
+                <span class="landing-business-gallery-btn"><%= landing_svg_icon(:chevron_right) %></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <% if b.business_hours.present? %>
+        <section class="landing-business-panel">
+          <h2 class="landing-about-label mb-3">Business Hours</h2>
+          <%= simple_format b.business_hours, class: "mb-0" %>
+        </section>
+      <% end %>
+
+      <% if b.offers_catering %>
+        <section class="landing-business-panel">
+          <h2 class="landing-about-label mb-3">Catering</h2>
+
+          <% if catering_services.any? %>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <% catering_services.each do |service| %>
+                <span class="landing-pill landing-pill-lg landing-pill-place"><%= service %></span>
+              <% end %>
+            </div>
+          <% end %>
+
+          <% if b.catering_hours.present? %>
+            <h3 class="h6 fw-bold mt-3">Catering Hours</h3>
+            <%= simple_format b.catering_hours %>
+          <% end %>
+
+          <% if lead_times.any? %>
+            <h3 class="h6 fw-bold mt-3 mb-3">Lead Time by Order Size</h3>
+            <div class="row g-3">
+              <% lead_times.each do |_, size, lead_time| %>
+                <div class="col-sm-6">
+                  <div class="landing-business-leadtime">
+                    <p class="landing-news-date mb-1"><%= size %></p>
+                    <%= simple_format lead_time.presence || "Ask the business", class: "mb-0" %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+
+    <%# Sidebar %>
+    <div class="col-lg-4">
+      <aside class="landing-business-panel d-flex flex-column gap-4 sticky-lg-top" style="top: 6rem;">
+
+        <% if b.menu_link.present? || b.website_link.present? %>
+          <div class="d-grid gap-2">
+            <% if b.menu_link.present? %>
+              <a href="<%= b.menu_link %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-cta d-inline-flex justify-content-center align-items-center gap-2">View Menu <%= landing_svg_icon(:external_link, size: 16) %></a>
+            <% end %>
+            <% if b.website_link.present? %>
+              <a href="<%= b.website_link %>" target="_blank" rel="noopener noreferrer" class="btn landing-btn-visit d-inline-flex justify-content-center align-items-center gap-2 py-3">Visit Website <%= landing_svg_icon(:external_link, size: 16) %></a>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if b.address.present? %>
+          <div>
+            <h2 class="landing-about-label mb-2">Address</h2>
+            <p class="mb-1"><%= b.address %></p>
+            <a href="https://maps.google.com/?q=<%= ERB::Util.url_encode(b.address) %>" target="_blank" rel="noopener noreferrer" class="landing-business-link">
+              <%= landing_icon("location-pin", css_class: "landing-icon-sm") %> Open in Google Maps
+            </a>
+          </div>
+        <% end %>
+
+        <% if b.contact_name_description.present? || b.contact_email.present? || b.contact_phone.present? %>
+          <div>
+            <h2 class="landing-about-label mb-2">Contact</h2>
+            <% if b.contact_name_description.present? %><p class="mb-1 fst-italic"><%= b.contact_name_description %></p><% end %>
+            <% if b.contact_email.present? %><p class="mb-1"><%= mail_to b.contact_email, b.contact_email, class: "landing-business-link" %></p><% end %>
+            <% if b.contact_phone.present? %><p class="mb-0"><%= link_to b.contact_phone, "tel:#{b.contact_phone.gsub(/[^\d+]/, '')}", class: "landing-business-link" %></p><% end %>
+          </div>
+        <% end %>
+
+        <% if b.business_social_media_sites.any? %>
+          <div>
+            <h2 class="landing-about-label mb-2">Follow</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <% b.business_social_media_sites.each do |site| %>
+                <%= link_to image_tag(site.social_media_site.logo, height: 36, alt: site.social_media_site.name), site.url, target: "_blank", rel: "noopener noreferrer" %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if b.delivery_information.present? %>
+          <div>
+            <h2 class="landing-about-label mb-2">Delivery</h2>
+            <p class="mb-0"><%= b.delivery_information %></p>
+          </div>
+        <% end %>
+
+        <div>
+          <h2 class="landing-about-label mb-2">At a Glance</h2>
+          <ul class="landing-business-checklist">
+            <% services.each do |on, label| %>
+              <li class="<%= on ? 'is-yes' : 'is-no' %>"><span aria-hidden="true"><%= on ? "✓" : "✕" %></span> <%= label %><span class="visually-hidden"><%= on ? ": yes" : ": no" %></span></li>
+            <% end %>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <% if logged_in? and can? :edit, Business %>
+    <div class="mt-5 small">
+      <%= link_to "Edit this business", edit_business_path(b) %> |
+      <%= link_to "Back to businesses", businesses_path %>
+    </div>
+  <% end %>
 </div>
-<% end %>

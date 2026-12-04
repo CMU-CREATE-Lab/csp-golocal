@@ -38,6 +38,7 @@ class BusinessesController < ApplicationController
         :link => businesses_path
       }
     ]
+    render layout: "landing"
   end
 
   # GET /businesses/new
