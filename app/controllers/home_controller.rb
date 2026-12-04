@@ -2,7 +2,8 @@ class HomeController < ApplicationController
 
   layout "application_front"
 
-  ROW_SIZE = 6
+  # Max businesses per landing-page row; nil means no limit (show every published business).
+  ROW_SIZE = nil
 
   # GoLocal landing page (ported from the Figma demo site)
   def index
