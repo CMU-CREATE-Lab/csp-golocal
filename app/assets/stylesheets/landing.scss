@@ -16,6 +16,7 @@ $landing-muted: #666666;
 $landing-periwinkle: #bacce7;
 $landing-sage: #6a9982;
 $landing-phdc: #a57bb5;
+$landing-sustained: #9ACD65;
 // Filter category colors (selected directory filters and matching pills)
 $landing-filter-services: #f19ea4;
 $landing-filter-dietary: #f59062;
@@ -246,6 +247,7 @@ $btn-font-weight: 600;
 .landing-pill-gold { background-color: $landing-gold; }
 // Black text/icon on the PHDC purple (~6:1 contrast)
 .landing-pill-phdc { background-color: $landing-phdc; img { filter: brightness(0); } }
+.landing-pill-sustained { background-color: $landing-sustained; }
 .landing-pill-services { background-color: $landing-filter-services; }
 .landing-pill-dietary { background-color: $landing-filter-dietary; }
 .landing-pill-catering, .landing-pill-event-size { background-color: $landing-filter-catering; }

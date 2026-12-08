@@ -95,6 +95,7 @@ class Admin::BusinessesController < ApplicationController
           :is_food_truck, 
           :is_on_campus, 
           :is_phdc, 
+          :sustained_practices, 
           :featured_image, 
           :bio, 
           gallery: []
