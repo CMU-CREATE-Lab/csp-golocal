@@ -1,6 +1,6 @@
 module LandingHelper
 
-  LANDING_INSTAGRAM_HANDLE = "@centerforsharedprosperity"
+  LANDING_INSTAGRAM_HANDLE = "@golocalpgh"
 
   # Links in the main navigation bar (same pages as layouts/_header_front).
   def landing_nav_links
@@ -42,7 +42,7 @@ module LandingHelper
   end
 
   def landing_instagram_url
-    "https://instagram.com/#{LANDING_INSTAGRAM_HANDLE.delete('@')}"
+    "https://www.instagram.com/golocalpgh/"
   end
 
   def landing_icon(name, css_class: "landing-icon", alt: "")
@@ -58,14 +58,31 @@ module LandingHelper
     end
   end
 
+  # Directory filter groups: [title, filter keywords, category]. The category picks the color
+  # of a selected filter chip and of the matching pills on business cards and pages
+  # (.landing-filter-chip-<category>, .landing-pill-<category> in landing.scss).
+  def landing_filter_groups
+    [
+      ["Services", %w[offers_delivery offers_catering tax_exempt], "services"],
+      ["Dietary Options", Business.keywords_dietary_restrictions, "dietary"],
+      ["Catering Options", Business.keywords_catering_options, "catering"],
+      ["Event Size", Business.keywords_event_sizes, "event-size"],
+    ]
+  end
+
+  # Pill class for a filter category ("services", "dietary", "catering", "event-size").
+  def landing_pill_class(category)
+    "landing-pill-#{category}"
+  end
+
   # [label, icon, pill css class] for each dietary option a business offers.
   def landing_dietary_badges(business)
     [
-      [business.vegan_options, "Vegan", "vegan", "landing-pill-veg"],
-      [business.vegetarian_options, "Vegetarian", "vegetarian", "landing-pill-veg"],
-      [business.gluten_free_options, "Gluten-Free", "gluten-free", "landing-pill-diet"],
-      [business.halal_options, "Halal", "halal", "landing-pill-diet"],
-    ].select(&:first).map { |_, label, icon, css| [label, icon, css] }
+      [business.vegan_options, "Vegan", "vegan"],
+      [business.vegetarian_options, "Vegetarian", "vegetarian"],
+      [business.gluten_free_options, "Gluten-Free", "gluten-free"],
+      [business.halal_options, "Halal", "halal"],
+    ].select(&:first).map { |_, label, icon| [label, icon, landing_pill_class("dietary")] }
   end
 
   # Inline SVG for the few icons the demo takes from lucide-react.

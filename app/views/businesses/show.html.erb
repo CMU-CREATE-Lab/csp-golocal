@@ -58,7 +58,7 @@
             <span class="landing-pill landing-pill-lg <%= css %>"><%= landing_icon(icon, css_class: "landing-icon-sm") %> <%= label %></span>
           <% end %>
           <% if b.offers_catering %>
-            <span class="landing-pill landing-pill-lg landing-pill-gold"><%= landing_icon("catering", css_class: "landing-icon-sm") %> Catering Available</span>
+            <span class="landing-pill landing-pill-lg <%= landing_pill_class("services") %>"><%= landing_icon("catering", css_class: "landing-icon-sm") %> Catering Available</span>
           <% end %>
           <% if b.is_food_truck %>
             <span class="landing-pill landing-pill-lg landing-pill-gold"><%= landing_icon("food-truck", css_class: "landing-icon-sm") %> Food Truck</span>
@@ -122,7 +122,7 @@
           <% if catering_services.any? %>
             <div class="d-flex flex-wrap gap-2 mb-3">
               <% catering_services.each do |service| %>
-                <span class="landing-pill landing-pill-lg landing-pill-place"><%= service %></span>
+                <span class="landing-pill landing-pill-lg <%= landing_pill_class("catering") %>"><%= service %></span>
               <% end %>
             </div>
           <% end %>

@@ -27,7 +27,7 @@
         <span class="landing-pill <%= css %>"><%= landing_icon(icon, css_class: "landing-icon-sm") %> <%= label %></span>
       <% end %>
       <% if business.offers_catering %>
-        <span class="landing-pill landing-pill-gold"><%= landing_icon("catering", css_class: "landing-icon-sm") %> Catering</span>
+        <span class="landing-pill <%= landing_pill_class("services") %>"><%= landing_icon("catering", css_class: "landing-icon-sm") %> Catering</span>
       <% end %>
       <% if business.is_food_truck %>
         <span class="landing-pill landing-pill-gold"><%= landing_icon("food-truck", css_class: "landing-icon-sm") %> Food Truck</span>

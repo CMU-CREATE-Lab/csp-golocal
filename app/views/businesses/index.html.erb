@@ -1,12 +1,6 @@
 <%# Business directory (landing layout styles; based on demo: pages/directory.tsx, components/filter-panel.tsx) %>
 <% content_for :title, "Directory" %>
 <% keywords = @filter_keywords_to_display.stringify_keys %>
-<% filter_groups = [
-     ["Services", %w[offers_delivery offers_catering tax_exempt]],
-     ["Dietary Options", Business.keywords_dietary_restrictions],
-     ["Catering Options", Business.keywords_catering_options],
-     ["Event Size", Business.keywords_event_sizes],
-   ] %>
 
 <div class="container-xl landing-about landing-directory py-4 py-md-5">
   <% if notice.present? %><div class="alert alert-success"><%= notice %></div><% end %>
@@ -35,12 +29,12 @@
           <button type="button" class="btn btn-link p-0 small landing-business-link d-none" data-filter-clear>Clear all</button>
         </div>
 
-        <% filter_groups.each do |title, keys| %>
+        <% landing_filter_groups.each do |title, keys, category| %>
           <div class="landing-directory-filter-group">
             <h3><%= title %></h3>
             <div class="d-flex flex-wrap gap-2">
               <% keys.each do |key| %>
-                <button type="button" class="landing-filter-chip" data-filter-keyword="<%= key %>" aria-pressed="false"><%= keywords[key] %></button>
+                <button type="button" class="landing-filter-chip landing-filter-chip-<%= category %>" data-filter-keyword="<%= key %>" aria-pressed="false"><%= keywords[key] %></button>
               <% end %>
             </div>
           </div>

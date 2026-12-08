@@ -15,7 +15,11 @@ $landing-stone: #F0DFC8;
 $landing-muted: #666666;
 $landing-periwinkle: #bacce7;
 $landing-sage: #6a9982;
-$landing-phdc: #dbbaab;
+$landing-phdc: #a57bb5;
+// Filter category colors (selected directory filters and matching pills)
+$landing-filter-services: #f19ea4;
+$landing-filter-dietary: #f59062;
+$landing-filter-catering: #dbbaab;
 
 // Bootstrap overrides
 $primary: $landing-lime;
@@ -239,10 +243,12 @@ $btn-font-weight: 600;
 }
 .landing-pill-cuisine { background-color: $landing-sky; color: #fff; }
 .landing-pill-place { background-color: #fff; border: 1px solid $landing-ink; }
-.landing-pill-diet { background-color: $landing-lime; }
-.landing-pill-veg { background-color: $landing-sage; }
 .landing-pill-gold { background-color: $landing-gold; }
+// Black text/icon on the PHDC purple (~6:1 contrast)
 .landing-pill-phdc { background-color: $landing-phdc; img { filter: brightness(0); } }
+.landing-pill-services { background-color: $landing-filter-services; }
+.landing-pill-dietary { background-color: $landing-filter-dietary; }
+.landing-pill-catering, .landing-pill-event-size { background-color: $landing-filter-catering; }
 
 .landing-btn-visit {
   background-color: $landing-periwinkle;
@@ -452,6 +458,11 @@ $btn-font-weight: 600;
     transition: background-color .15s;
     &:hover { background-color: $landing-stone; }
     &[aria-pressed="true"] { background-color: $landing-lime; font-weight: 600; }
+    // Selected chip color by filter category (text stays $landing-ink / black for contrast)
+    &.landing-filter-chip-catering[aria-pressed="true"],
+    &.landing-filter-chip-event-size[aria-pressed="true"] { background-color: $landing-filter-catering; }
+    &.landing-filter-chip-dietary[aria-pressed="true"] { background-color: $landing-filter-dietary; }
+    &.landing-filter-chip-services[aria-pressed="true"] { background-color: $landing-filter-services; }
   }
   .landing-directory-note {
     background-color: $landing-gold;
