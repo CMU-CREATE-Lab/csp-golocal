@@ -77,6 +77,7 @@ class Admin::BusinessesController < ApplicationController
           :vegetarian_options, 
           :vegan_options, 
           :halal_options, 
+          :kosher_options,
           :gluten_free_options, 
           :handles_tax_exemption, 
           :handles_small_cater_size, 
@@ -95,7 +96,7 @@ class Admin::BusinessesController < ApplicationController
           :is_food_truck, 
           :is_on_campus, 
           :is_phdc, 
-          :sustained_practices, 
+          :green_practices, 
           :featured_image, 
           :bio, 
           gallery: []

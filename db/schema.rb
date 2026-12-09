@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_173959) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_160100) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -88,7 +88,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_173959) do
     t.string "featured_image"
     t.boolean "is_phdc"
     t.boolean "halal_options"
-    t.boolean "sustained_practices", default: false, null: false
+    t.boolean "green_practices", default: false, null: false
+    t.boolean "kosher_options"
   end
 
   create_table "businesses_cuisines", id: false, force: :cascade do |t|

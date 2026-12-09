@@ -12,7 +12,7 @@
      [b.offers_delivery, "Offers Delivery"], [b.offers_catering, "Offers Catering"],
      [b.handles_tax_exemption, "Handles Tax Exemptions"], [b.is_food_truck, "Food Truck"],
      [b.is_on_campus, "On-Campus"], [b.is_phdc, "PHDC Business"],
-     [b.sustained_practices, "Sustained Practices"],
+     [b.green_practices, "Green Practices"],
    ] %>
 
 <div class="container-xl landing-about landing-business py-4 py-md-5">
@@ -53,7 +53,7 @@
     <div class="col-lg-8 d-flex flex-column gap-4">
 
       <% badges = landing_dietary_badges(b) %>
-      <% if badges.any? || b.offers_catering || b.is_food_truck || b.is_phdc || b.sustained_practices %>
+      <% if badges.any? || b.offers_catering || b.is_food_truck || b.is_phdc || b.green_practices %>
         <div class="d-flex flex-wrap gap-2">
           <% badges.each do |label, icon, css| %>
             <span class="landing-pill landing-pill-lg <%= css %>"><%= landing_icon(icon, css_class: "landing-icon-sm") %> <%= label %></span>
@@ -67,8 +67,8 @@
           <% if b.is_phdc %>
             <span class="landing-pill landing-pill-lg landing-pill-phdc"><%= landing_icon("buildings", css_class: "landing-icon-sm") %> PHDC Incubated Business</span>
           <% end %>
-          <% if b.sustained_practices %>
-            <span class="landing-pill landing-pill-lg landing-pill-sustained"><%= landing_icon("healthy", css_class: "landing-icon-sm") %> Sustained Practices</span>
+          <% if b.green_practices %>
+            <span class="landing-pill landing-pill-lg landing-pill-green"><%= landing_icon("healthy", css_class: "landing-icon-sm") %> Green Practices</span>
           <% end %>
         </div>
       <% end %>

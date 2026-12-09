@@ -82,6 +82,7 @@ module LandingHelper
       [business.vegetarian_options, "Vegetarian", "vegetarian"],
       [business.gluten_free_options, "Gluten-Free", "gluten-free"],
       [business.halal_options, "Halal", "halal"],
+      [business.kosher_options, "Kosher/Kosher-Style", "kosher"],
     ].select(&:first).map { |_, label, icon| [label, icon, landing_pill_class("dietary")] }
   end
 
