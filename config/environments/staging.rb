@@ -69,4 +69,5 @@ Rails.application.configure do
   # config.action_cable.disable_request_forgery_protection = true
 
   config.hosts << "staging.golocal.cmucsp.org"
+  config.hosts << "staging.golocalpgh.com"
 end

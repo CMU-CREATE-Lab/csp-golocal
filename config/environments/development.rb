@@ -71,4 +71,5 @@ Rails.application.configure do
   config.action_controller.raise_on_missing_callback_actions = true
 
   config.hosts << "dev.golocal.cmucsp.org"
+  config.hosts << "dev.golocalpgh.com"
 end
