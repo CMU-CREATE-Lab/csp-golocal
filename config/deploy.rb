@@ -74,10 +74,13 @@ namespace :deploy do
       within "#{fetch(:deploy_to)}/current" do
         execute(:git, "init", "--separate-git-dir=#{fetch(:repo_path)}")
         execute(:git, "reset", "--hard", fetch(:branch))
-        execute(:mkdir,"-p","tmp")
+        execute(:git, "checkout", "-B", fetch(:branch))
+        execute(:git, "reset", "--hard", fetch(:branch))
+
+        execute(:mkdir, "-p", "tmp")
         sudo(:chmod, "-R", "777", "tmp")
         sudo(:chown, "-R", "#{fetch(:ssh_username)}:rvm", "#{fetch(:deploy_to)}")
-        execute(:touch,"tmp/restart.txt")
+        execute(:touch, "tmp/restart.txt")
       end
     end
   end
