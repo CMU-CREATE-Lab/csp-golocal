@@ -3,7 +3,7 @@ lock '~> 3.17'
 
 # app/deployment info
 set :application, 'csp-golocal'
-set :deploy_to, "/var/www/#{fetch(:application)}/#{fetch(:stage)}"
+set :deploy_to, "/var/www/rails-apps/#{fetch(:application)}/#{fetch(:stage)}"
 
 set :linked_dirs, %w{ log storage public/system public/assets public/downloads tmp/cache }
 
