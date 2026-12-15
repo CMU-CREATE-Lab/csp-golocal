@@ -6,6 +6,6 @@ set :branch, "deploy-dev"
 
 set :linked_files, %w{ db/csp-golocal-development.sqlite3 }
 
-server 'golocal.cmucsp.org', user: fetch(:ssh_username, "login:"), roles: [:web]
+server 'hal.andrew.cmu.edu', user: fetch(:ssh_username, "login:"), roles: [:web]
 
-role :web, %w{golocal.cmucsp.org}
+role :web, %w{hal.andrew.cmu.edu}

@@ -83,6 +83,11 @@ namespace :deploy do
         execute(:touch, "tmp/restart.txt")
       end
     end
+
+    ## I'm leaving this here to match deploy scripts for mfm (Uncomment this block if you add any linked files tracked by git)
+    # # hack to re-invoke the symlink for linked files (execute git reset --hard wipes them away the first time)
+    # Rake::Task["deploy:symlink:linked_files"].reenable
+    # Rake::Task["deploy:symlink:linked_files"].invoke
   end
 
 end

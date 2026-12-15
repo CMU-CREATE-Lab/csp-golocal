@@ -6,9 +6,9 @@ set :ssh_username, ask("login:")
 
 set :linked_files, %w{ db/csp-golocal-production.sqlite3 config/master.key }
 
-server 'golocal.cmucsp.org', user: fetch(:ssh_username, "login:"), roles: [:web]
+server 'hal.andrew.cmu.edu', user: fetch(:ssh_username, "login:"), roles: [:web]
 
-role :web, %w{golocal.cmucsp.org}
+role :web, %w{hal.andrew.cmu.edu}
 
 namespace :deploy do
 
